@@ -1,5 +1,7 @@
 # Solvemoor Playwright & Automation Examples
 
+[![Claim $0.10 Test Credit](https://solvemoor.com/api/public/badge/GH_EX_TRIAL.svg)](https://solvemoor.com/go/GH_EX_TRIAL)
+
 Runnable MIT reference integrations for the [Solvemoor PopularCaptcha Solving API](https://solvemoor.com/docs):
 
 - **TypeScript + Playwright** (`playwright-ts/`) — intercepts fresh single-use `rqdata`, binds caller proxy, solves via [`@solvemoor/sdk`](https://www.npmjs.com/package/@solvemoor/sdk), handles `TaskFailedError` (`cost: 0`).

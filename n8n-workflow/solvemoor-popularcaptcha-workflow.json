@@ -1,0 +1,86 @@
+{
+  "name": "Solvemoor PopularCaptcha Workflow",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "manual-trigger-1",
+      "name": "When clicking Execute workflow",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        240,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "account",
+        "operation": "getPublicPrices"
+      },
+      "id": "solvemoor-prices-1",
+      "name": "Solvemoor Get Public Prices",
+      "type": "n8n-nodes-solvemoor.solvemoor",
+      "typeVersion": 1,
+      "position": [
+        480,
+        180
+      ],
+      "credentials": {
+        "solvemoorApi": {
+          "id": "",
+          "name": "Solvemoor API account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "task",
+        "operation": "solve",
+        "taskType": "PopularCaptchaTokenProxyLess",
+        "websiteURL": "https://target.example.com/login",
+        "websiteKey": "00000000-0000-4000-8000-000000000000",
+        "options": {
+          "pollIntervalSeconds": 2,
+          "timeoutSeconds": 120,
+          "failOnError": true
+        }
+      },
+      "id": "solvemoor-solve-1",
+      "name": "Solvemoor Solve PopularCaptcha",
+      "type": "n8n-nodes-solvemoor.solvemoor",
+      "typeVersion": 1,
+      "position": [
+        480,
+        380
+      ],
+      "credentials": {
+        "solvemoorApi": {
+          "id": "",
+          "name": "Solvemoor API account"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "When clicking Execute workflow": {
+      "main": [
+        [
+          {
+            "node": "Solvemoor Get Public Prices",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Solvemoor Solve PopularCaptcha",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

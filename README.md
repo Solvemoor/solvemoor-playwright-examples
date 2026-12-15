@@ -26,7 +26,7 @@ cp .env.example .env
 ## AI-Ready Documentation
 - Docs MCP (`https://solvemoor.com/mcp`): `claude mcp add --transport http solvemoor-docs https://solvemoor.com/mcp`
 - LLM Index: `https://solvemoor.com/llms.txt`
-- Status: `https://status.solvemoor.com`
+- Status: `https://solvemoor.com/status`
 
 ## License
 MIT
